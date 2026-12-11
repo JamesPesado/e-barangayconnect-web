@@ -1,0 +1,592 @@
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .public-root .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .public-root .steps-grid { grid-template-columns: repeat(2, 1fr); }
+  .public-root .steps-grid::before { display: none; }
+  .public-root .request-layout { grid-template-columns: 1fr; }
+  .public-root .track-layout { grid-template-columns: 1fr; }
+  .public-root .about-layout { grid-template-columns: 1fr; }
+  .public-root .contact-layout { grid-template-columns: 1fr; }
+  .public-root .footer-grid { grid-template-columns: 1fr 1fr; }
+  .public-root .fac-grid { grid-template-columns: 1fr; }
+  .public-root .booking-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .public-root .nav-links,.public-root  .nav-actions .btn { display: none; }
+  .public-root .nav-toggle { display: flex; }
+  .public-root .mobile-menu.open { display: flex; }
+  .public-root .services-grid { grid-template-columns: 1fr; }
+  .public-root .steps-grid { grid-template-columns: 1fr; }
+  .public-root .form-row { grid-template-columns: 1fr; }
+  .public-root .footer-grid { grid-template-columns: 1fr; }
+  .public-root .time-slots { grid-template-columns: 1fr; }
+  .public-root .hero-stats { flex-wrap: wrap; gap: 20px; }
+}
+
+/* ===== DESIGN REVIEW PASS: refinements layered over the base styles ===== */
+.public-root{
+  --sec-pad: clamp(64px, 9vw, 104px);
+  --r-sm: 6px; --r-md: 10px; --r-lg: 14px;
+  --ink: #0f1f3d;
+  --flag-gold:#fcd116;
+  --shadow: 0 1px 2px rgba(10,35,72,.06), 0 6px 18px -8px rgba(10,35,72,.14);
+  --shadow-lg: 0 2px 4px rgba(10,35,72,.06), 0 18px 36px -16px rgba(10,35,72,.22);
+  --ease: cubic-bezier(.2,.7,.2,1);
+}
+.public-root{ font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+.public-root h1,.public-root h2,.public-root h3,.public-root h4{ text-wrap:balance; }
+.public-root p{ text-wrap:pretty; }
+.public-root :focus-visible{ outline:3px solid var(--sky); outline-offset:2px; border-radius:4px; }
+.public-root .form-control:focus-visible{ outline:none; }
+.public-root .skip-link{ position:absolute; left:12px; top:-60px; background:var(--navy); color:#fff; padding:10px 16px; border-radius:var(--r-sm); z-index:2000; text-decoration:none; font-weight:600; }
+.public-root .skip-link:focus{ top:12px; }
+
+/* type scale: sentence-case section intros instead of tracked all-caps eyebrows */
+.public-root .section-label{ text-transform:none; letter-spacing:0; font-size:14px; font-weight:700; color:var(--mid-blue); display:inline-flex; align-items:center; gap:10px; margin-bottom:12px; }
+.public-root .section-label::before{ content:''; width:18px; height:3px; border-radius:2px; background:var(--flag-gold); }
+.public-root .section-title{ font-size:clamp(28px,4.2vw,40px); letter-spacing:-.015em; line-height:1.15; }
+.public-root .section-sub{ font-size:17px; line-height:1.6; max-width:56ch; }
+.public-root .services-head,.public-root .how-head,.public-root .fac-head{ text-align:center; max-width:760px; margin-left:auto; margin-right:auto; }
+.public-root .services-head .section-sub,.public-root .how-head .section-sub,.public-root .fac-head .section-sub{ margin:0 auto; }
+.public-root .services-cta{ text-align:center; }
+.public-root .form-section-title{ text-transform:none; letter-spacing:0; font-size:15px; color:var(--navy); }
+.public-root .stat-label{ text-transform:none; letter-spacing:0; font-size:13px; }
+
+/* sections: consistent padding and strict light/grey alternation */
+.public-root #services,.public-root #how-it-works,.public-root #request,.public-root #facilities,.public-root #about,.public-root #contact{ padding:var(--sec-pad) 0; }
+.public-root #facilities{ background:var(--surface); }
+.public-root #about{ background:var(--gray-50); }
+.public-root #contact{ background:var(--surface); }
+.public-root{ scroll-padding-top:84px; }
+
+/* buttons */
+.public-root .btn{ border-radius:var(--r-sm); min-height:44px; justify-content:center; padding:11px 22px; transition:background-color .2s, color .2s, box-shadow .2s, border-color .2s; }
+.public-root .btn-primary:hover,.public-root .btn-accent:hover{ transform:none; }
+.public-root .btn:active{ transform:translateY(1px); }
+.public-root .btn-accent:hover{ background:#fbbf24; color:var(--navy); }
+.public-root .btn-white:hover{ background:var(--light-blue); }
+
+/* cards: calm by default, only clickable cards respond */
+.public-root .card{ border-radius:var(--r-lg); box-shadow:var(--shadow); transition:border-color .2s, box-shadow .2s; }
+.public-root .card:hover{ transform:none; box-shadow:var(--shadow); }
+.public-root .svc-card{ border-radius:var(--r-lg); padding:28px; display:flex; flex-direction:column; }
+.public-root .svc-card:hover{ border-color:var(--sky); box-shadow:var(--shadow-lg); }
+.public-root .svc-card p{ font-size:14.5px; flex:1; }
+.public-root .svc-meta{ padding-top:16px; border-top:1px solid var(--gray-100); }
+.public-root .svc-time{ font-size:13px; color:var(--gray-600); }
+.public-root .svc-card .svc-icon{ background:var(--light-blue); color:var(--blue); border-radius:var(--r-md); width:48px; height:48px; font-size:0; }
+.public-root .svc-card h3{ font-size:18px; letter-spacing:-.01em; }
+.public-root .badge{ letter-spacing:0; font-size:12px; }
+
+/* hero: flat navy, one flag-stripe motif, no glass or dot texture */
+.public-root #home{ background:var(--navy); }
+.public-root .hero-bg{ background-color:transparent; }
+.public-root .hero-dots{ display:none; }
+.public-root .hero-inner{ grid-template-columns:minmax(0,1fr); padding:clamp(56px,8vw,96px) 0 48px; }
+.public-root .hero-content{ width:min(820px,100%); margin:0 auto; }
+.public-root .hero-eyebrow{ background:none; border:0; padding:0; border-radius:0; text-transform:none; letter-spacing:0; font-size:14px; font-weight:600; color:rgba(255,255,255,.85); margin-bottom:24px; }
+.public-root .hero-h1{ font-size:clamp(34px,5.4vw,58px); letter-spacing:-.02em; line-height:1.06; }
+.public-root .hero-h1 em{ color:var(--flag-gold); }
+.public-root .hero-desc{ font-size:17px; line-height:1.65; color:rgba(255,255,255,.82); max-width:46ch; }
+.public-root .hero-stats{ gap:0; border-top:1px solid rgba(255,255,255,.18); padding-top:24px; }
+.public-root .stat-item{ padding-right:32px; margin-right:32px; border-right:1px solid rgba(255,255,255,.18); }
+.public-root .stat-item:last-child{ border:0; margin:0; padding:0; }
+.public-root .stat-num{ font-size:28px; font-weight:700; }
+.public-root .stat-label{ color:rgba(255,255,255,.7); }
+/* steps: a real sequence, so numbers stay, but flatter */
+.public-root .steps-grid::before{ top:36px; left:12%; right:12%; height:1px; background:var(--gray-200); }
+.public-root .step-num{ width:56px; height:56px; background:var(--navy); color:#fff; border:6px solid #fff; box-shadow:0 0 0 1px var(--gray-200); font-size:20px; }
+.public-root .step-card{ padding:24px 16px; }
+.public-root .step-card h4{ font-size:17px; }
+.public-root .step-card p{ font-size:14.5px; }
+
+/* forms */
+.public-root .form-label{ font-size:14px; color:var(--gray-800); }
+.public-root .form-control{ min-height:46px; border-radius:var(--r-sm); font-size:15px; background:var(--surface); border-color:var(--border); }
+.public-root .form-control:hover{ border-color:var(--gray-400); }
+.public-root .form-control:focus{ border-color:var(--mid-blue); box-shadow:0 0 0 3px rgba(37,99,192,.18); }
+.public-root .error-msg{ font-size:13px; }
+.public-root .request-form-card{ padding:clamp(22px,4vw,36px); }
+.public-root .req-note{ border-radius:0 var(--r-sm) var(--r-sm) 0; font-size:14px; }
+.public-root .req-checklist li{ font-size:14.5px; }
+.public-root .toast{ border-radius:var(--r-md); }
+
+/* facilities */
+.public-root .fac-card{ border-radius:var(--r-lg); }
+.public-root .fac-img-pattern{ display:none; }
+
+/* nav */
+.public-root .nav-logo-icon{ background:var(--navy); border-radius:var(--r-md); }
+.public-root .nav-links a{ border-radius:var(--r-sm); }
+.public-root .nav-links a:hover,.public-root .nav-links a.active{ background:var(--light-blue); }
+.public-root .nav-toggle{ min-width:44px; min-height:44px; align-items:center; justify-content:center; }
+
+/* one orchestrated entrance on load, nothing scattered */
+@keyframes rise{ from{ opacity:0; transform:translateY(14px); } to{ opacity:1; transform:none; } }
+.public-root .hero-content > *{ animation:rise .7s var(--ease) both; }
+.public-root .hero-content > :nth-child(2){ animation-delay:.08s; } .public-root .hero-content > :nth-child(3){ animation-delay:.16s; }
+.public-root .hero-content > :nth-child(4){ animation-delay:.24s; } .public-root .hero-content > :nth-child(5){ animation-delay:.32s; }
+
+@media (max-width:900px){
+  .public-root .services-head,.public-root .how-head,.public-root .fac-head{ max-width:760px; }
+  .public-root .steps-grid{ gap:8px 24px; }
+}
+@media (max-width:640px){
+  .public-root{ font-size:16px; }
+  .public-root .container{ padding:0 20px; }
+  .public-root .nav-actions .theme-toggle{ display:inline-flex; }
+  .public-root .hero-actions .btn{ flex:1 1 100%; }
+  .public-root .stat-item{ padding-right:16px; margin-right:16px; }
+  .public-root .stat-num{ font-size:22px; }
+  .public-root .step-card{ text-align:left; display:grid; grid-template-columns:56px 1fr; column-gap:16px; padding:16px 0; }
+  .public-root .step-num{ margin:0; grid-row:span 2; }
+  .public-root .step-card h4{ margin-top:4px; }
+  .public-root .toast{ left:16px; right:16px; bottom:16px; max-width:none; }
+}
+@media (prefers-reduced-motion:reduce){
+  .public-root *,.public-root *::before,.public-root *::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+}
+
+:root[data-theme="dark"] .public-root{
+  --gray-100:#273449;
+  --gray-200:var(--border);
+  --gray-400:var(--text-muted);
+  --gray-600:var(--text-muted);
+  --gray-800:var(--text);
+  --white:var(--surface);
+  --light-blue:#1e3a5f;
+  --ink:var(--text);
+  --shadow:0 1px 2px rgba(0,0,0,.24),0 6px 18px -8px rgba(0,0,0,.38);
+  --shadow-lg:0 2px 4px rgba(0,0,0,.28),0 18px 36px -16px rgba(0,0,0,.5);
+  color:var(--text);
+  color-scheme:dark;
+  background:var(--bg);
+}
+:root[data-theme="dark"] .public-root #navbar,
+:root[data-theme="dark"] .public-root .mobile-menu{
+  background:var(--surface);
+  border-color:var(--border);
+}
+:root[data-theme="dark"] .public-root .nav-logo-text strong,
+:root[data-theme="dark"] .public-root .section-title,
+:root[data-theme="dark"] .public-root .form-section-title,
+:root[data-theme="dark"] .public-root .svc-card h3,
+:root[data-theme="dark"] .public-root .step-card h4,
+:root[data-theme="dark"] .public-root .fac-body h3,
+:root[data-theme="dark"] .public-root .booking-section h3,
+:root[data-theme="dark"] .public-root .contact-info h2,
+:root[data-theme="dark"] .public-root .contact-item-text h5,
+:root[data-theme="dark"] .public-root .request-info h2,
+:root[data-theme="dark"] .public-root .req-success h3,
+:root[data-theme="dark"] .public-root .modal-header h3{
+  color:var(--text);
+}
+:root[data-theme="dark"] .public-root #services,
+:root[data-theme="dark"] .public-root #request,
+:root[data-theme="dark"] .public-root #facilities,
+:root[data-theme="dark"] .public-root #contact{
+  background:var(--bg-alt);
+}
+:root[data-theme="dark"] .public-root #how-it-works,
+:root[data-theme="dark"] .public-root #about{
+  background:var(--bg);
+}
+:root[data-theme="dark"] .public-root .card,
+:root[data-theme="dark"] .public-root .calendar-wrap,
+:root[data-theme="dark"] .public-root .time-slot,
+:root[data-theme="dark"] .public-root .modal{
+  background:var(--surface);
+  border-color:var(--border);
+  color:var(--text);
+}
+:root[data-theme="dark"] .public-root .step-card h4,
+:root[data-theme="dark"] .public-root .booking-section h3,
+:root[data-theme="dark"] .public-root .booking-section h4,
+:root[data-theme="dark"] .public-root .cal-day,
+:root[data-theme="dark"] .public-root .contact-info h2,
+:root[data-theme="dark"] .public-root .form-label{
+  color:var(--text);
+}
+:root[data-theme="dark"] .public-root .fac-detail,
+:root[data-theme="dark"] .public-root .cal-day.today,
+:root[data-theme="dark"] .public-root .cal-day:hover:not(.booked):not(.empty){
+  background:#273449;
+  border-color:var(--border);
+  color:var(--text);
+}
+:root[data-theme="dark"] .public-root .step-num{
+  border-color:var(--bg);
+}
+:root[data-theme="dark"] .public-root .form-control,
+:root[data-theme="dark"] .public-root .form-control:focus{
+  background:var(--bg-alt);
+  border-color:var(--border);
+  color:var(--text);
+}
+:root[data-theme="dark"] .public-root .form-control::placeholder{
+  color:var(--text-muted);
+  opacity:1;
+}
+:root[data-theme="dark"] .public-root select.form-control option{
+  background:var(--surface);
+  color:var(--text);
+}
+:root[data-theme="dark"] .public-root .req-note{
+  background:#1e3a5f;
+  color:#bfdbfe;
+}
+:root[data-theme="dark"] .public-root .nav-logo-icon{
+  background:#fff;
+  border-radius:var(--r-md);
+  padding:3px;
+}
+:root[data-theme="dark"] .public-root .mobile-menu a{
+  color:var(--text-muted);
+}
+:root[data-theme="dark"] .public-root .mobile-menu a:hover{
+  background:#273449;
+  color:var(--text);
+}
+:root[data-theme="dark"] .public-root .modal-close:hover{
+  background:#273449;
+  color:var(--text);
+}
+:root[data-theme="dark"] .public-root .req-success h3,
+:root[data-theme="dark"] .public-root .contact-info h2{
+  color:var(--text);
+}
+:root[data-theme="dark"] .public-root .about-val-text h5,
+:root[data-theme="dark"] .public-root .cal-header h4,
+:root[data-theme="dark"] .public-root .booking-form-panel h4,
+:root[data-theme="dark"] .public-root .request-info h2,
+:root[data-theme="dark"] .public-root .svc-card h3{
+  color:var(--text);
+}
+
+/* Public section headers share one centered, responsive treatment. */
+.public-root #services .section-header,
+.public-root #how-it-works .section-header,
+.public-root #facilities .section-header,
+.public-root #request .request-header,
+.public-root .about-header,
+.public-root .contact-header,
+.public-root .tracking-intro {
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+.public-root .section-header .section-sub,
+.public-root .tracking-intro p {
+  max-width: 56ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+.public-root #services .services-head,
+.public-root #how-it-works .how-head,
+.public-root #facilities .fac-head { margin-bottom: 48px; }
+.public-root #request .request-header { margin-bottom: 24px; }
+.public-root .about-vis-title { text-align: center; }
+.public-root .about-header { margin-bottom: 28px; }
+.public-root .contact-header { margin-bottom: 28px; }
+.public-root #request .request-info h2,
+.public-root #contact .contact-header h2 { text-wrap: balance; }
+.public-root .tracking-intro h2 { font-size: clamp(28px, 4.2vw, 40px); }
+.public-root .tracking-eyebrow { text-transform: none; letter-spacing: 0; font-size: 14px; }
+.public-root .nav-actions > .theme-toggle { display: inline-flex; }
+.public-root .mobile-auth-actions { flex-direction: column; align-items: stretch; }
+.public-root .language-toggle button { min-width: 40px; min-height: 40px; }
+.public-root .tracking-primary-button { min-height: 44px; }
+
+@media (max-width: 900px) {
+  .public-root #services .services-grid,
+  .public-root #how-it-works .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .public-root #how-it-works .steps-grid::before { display: none; }
+  .public-root #request .request-layout,
+  .public-root #about .about-layout,
+  .public-root #contact .contact-layout,
+  .public-root #facilities .booking-layout,
+  .public-root #track-request .tracking-layout { grid-template-columns: minmax(0, 1fr); }
+  .public-root #request .request-layout { gap: 28px; }
+  .public-root #track-request .tracking-layout { gap: 22px; }
+  .public-root footer .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+  .public-root #facilities .fac-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .public-root #services .services-grid,
+  .public-root #how-it-works .steps-grid,
+  .public-root footer .footer-grid { grid-template-columns: minmax(0, 1fr); }
+  .public-root #request .form-row { grid-template-columns: minmax(0, 1fr); }
+  .public-root #facilities .calendar-wrap { min-width: 0; }
+  .public-root .services-head,
+  .public-root .how-head,
+  .public-root .fac-head,
+  .public-root .about-header,
+  .public-root .contact-header { margin-bottom: 32px; }
+  .public-root .services-cta .btn { width: 100%; }
+  .public-root .request-form-card { padding: 22px 18px; }
+  .public-root .fac-body { padding: 20px; }
+  .public-root .calendar-wrap { min-width: 0; padding: 16px; }
+  .public-root .cal-legend { gap: 8px; }
+  .public-root .footer-bottom { align-items: flex-start; }
+  .public-root .footer-badges { flex-wrap: wrap; }
+  .public-root .modal-header { padding: 20px 20px 0; }
+  .public-root .modal-body { padding: 18px 20px 22px; }
+  .public-root .tracking-request-heading { flex-direction: column; }
+  .public-root .tracking-activity li { flex-direction: column; gap: 2px; }
+}
+
+@media (max-width: 430px) {
+  .public-root .container { padding-right: 16px; padding-left: 16px; }
+  .public-root #services,
+  .public-root #how-it-works,
+  .public-root #request,
+  .public-root #facilities,
+  .public-root #about,
+  .public-root #contact { padding-top: 56px; padding-bottom: 56px; }
+  .public-root .hero-inner { padding-top: 64px; }
+  .public-root .hero-desc,
+  .public-root .section-sub { font-size: 15px; }
+  .public-root .hero-stats { justify-content: space-between; }
+  .public-root .stat-item { margin-right: 10px; padding-right: 10px; }
+  .public-root .stat-label { max-width: 100px; }
+  .public-root .tracking-card { padding: 20px 16px; }
+  .public-root .tracking-container { width: calc(100% - 24px); }
+  .public-root .tracking-request-heading h3 { overflow-wrap: anywhere; }
+  .public-root .cal-day { font-size: 12px; }
+  .public-root .footer-bottom > span { overflow-wrap: anywhere; }
+}
+
+@media (max-width: 375px) {
+  .public-root .nav-logo-text strong { font-size: 12px; }
+  .public-root .nav-logo-text span { font-size: 9px; }
+  .public-root .nav-logo-icon { width: 30px; height: 30px; flex-basis: 30px; }
+  .public-root .hero-h1 { font-size: 32px; }
+  .public-root .stat-num { font-size: 20px; }
+}
+
+.public-root {
+  --radius: 6px;
+  --radius-lg: 8px;
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 8px;
+  --font-head: 'Plus Jakarta Sans', sans-serif;
+  --sec-pad: 64px;
+  --shadow: 0 1px 2px rgba(10, 35, 72, .06);
+  --shadow-lg: 0 2px 6px rgba(10, 35, 72, .08);
+}
+.public-root .container { max-width: 1160px; }
+.public-root .card,
+.public-root .feature-category-card,
+.public-root .feature-hotline-card,
+.public-root .feature-success,
+.public-root .feature-form-panel,
+.public-root .feature-tracking-result {
+  border-radius: 6px;
+  box-shadow: none;
+}
+.public-root .btn,
+.public-root .feature-button { border-radius: 4px; }
+.public-root .section-title { font-size: clamp(26px, 3.6vw, 36px); }
+.public-root #services,
+.public-root #how-it-works,
+.public-root #request,
+.public-root #facilities,
+.public-root #about,
+.public-root #contact { padding: 64px 0; }
+.public-root .section-label { color: var(--mid-blue); }
+.public-root .section-label::before { width: 16px; height: 2px; background: var(--mid-blue); }
+
+.public-root #navbar { backdrop-filter: none; }
+.public-root #navbar .container { max-width: 1480px; }
+.public-root .nav-inner { height: 72px; }
+.public-root .nav-logo { flex: 0 0 auto; gap: 10px; white-space: nowrap; }
+.public-root .nav-logo-icon {
+  width: 44px;
+  height: 44px;
+  flex-basis: 44px;
+  background: transparent;
+  border-radius: 0;
+}
+.public-root .nav-logo-text strong { font-size: 16px; font-weight: 700; }
+.public-root .nav-logo-text span { display: block; white-space: nowrap; font-size: 11px; }
+.public-root .nav-links { gap: 3px; flex-wrap: nowrap; }
+.public-root .nav-links a { min-height: 40px; display: inline-flex; align-items: center; padding: 8px 6px; border-radius: 4px; font-size: 12px; white-space: nowrap; }
+.public-root .nav-actions { gap: 8px; flex-wrap: nowrap; }
+.public-root .nav-actions .btn { min-height: 40px; padding: 8px 13px; border-radius: 4px; }
+.public-root .nav-actions .btn-secondary { border-width: 1px; }
+.public-root .language-toggle { border-radius: 6px; }
+.public-root .language-toggle button { border-radius: 4px; }
+.public-root .theme-toggle { border-radius: 6px; border-width: 1px; }
+.public-root .nav-toggle { border-radius: 4px; }
+.public-root #navbar .nav-actions .emergency-nav-button,
+.public-root .mobile-actions .emergency-nav-button {
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 1px solid var(--accent) !important;
+  border-radius: 4px;
+  background: transparent !important;
+  color: var(--navy) !important;
+  font-size: 12px;
+  font-weight: 650;
+}
+.public-root #navbar .nav-actions .emergency-nav-button:hover,
+.public-root .mobile-actions .emergency-nav-button:hover {
+  background: var(--accent-light) !important;
+  color: var(--navy) !important;
+}
+.public-root .mobile-menu { border-radius: 0; }
+.public-root .mobile-menu a { border-radius: 4px; white-space: nowrap; }
+.public-root .mobile-menu .mobile-auth-actions { gap: 8px; }
+
+.public-root #home { background: #29343d; }
+.public-root .hero-inner { padding: 88px 0 72px; }
+.public-root .hero-content { width: min(680px, 100%); margin: 0; }
+.public-root .hero-h1 { max-width: 15ch; font-size: clamp(34px, 4.8vw, 54px); line-height: 1.12; }
+.public-root .hero-h1 em { color: #f0d7a2; }
+.public-root .hero-desc { max-width: 58ch; margin-bottom: 24px; color: rgba(255,255,255,.92); }
+.public-root .hero-actions { gap: 12px; margin-bottom: 0; }
+.public-root .hero-actions .btn-secondary { border: 1px solid rgba(255,255,255,.82); color: #fff; }
+.public-root .hero-actions .btn-secondary:hover { background: rgba(255,255,255,.12); }
+.public-root .hero-content > * { animation: none; }
+.public-root .hero-bg { background-position: center 45%; }
+
+.public-root #services { background: var(--surface); }
+.public-root .services-head { max-width: 760px; margin: 0 0 28px; text-align: left; }
+.public-root .services-head .section-sub { max-width: 62ch; margin: 0; }
+.public-root .services-table-wrap { border-radius: 6px; box-shadow: none; }
+.public-root .services-table th,
+.public-root .services-table td { padding: 14px 16px; }
+.public-root .services-table tbody th { font-weight: 700; }
+.public-root .services-table tr:hover { background: var(--bg-alt); }
+.public-root .services-document-link { min-height: 36px; }
+.public-root .services-other h3 { font-size: 15px; }
+
+.public-root #how-it-works { background: var(--bg-alt); }
+.public-root .how-head { max-width: 760px; margin: 0 0 28px; text-align: left; }
+.public-root .how-head .section-sub { margin: 0; }
+.public-root .steps-list { max-width: 780px; margin: 0; }
+.public-root .steps-list li { grid-template-columns: 36px 1fr; gap: 16px; padding: 20px 0; }
+.public-root .steps-list li > span { font-size: 18px; }
+
+.public-root #request { background: var(--surface); }
+.public-root .request-layout { grid-template-columns: minmax(240px, .75fr) minmax(0, 1.25fr); gap: 40px; }
+.public-root .request-info h2,
+.public-root .contact-info h2 { font-size: clamp(26px, 3.6vw, 34px); }
+.public-root .req-note { border: 1px solid var(--border); border-left: 3px solid var(--mid-blue); border-radius: 4px; background: var(--bg-alt); color: var(--text); }
+.public-root .req-checklist { gap: 12px; }
+.public-root .req-checklist li::before { color: var(--mid-blue); }
+.public-root .request-form-card { border-radius: 6px; box-shadow: none; }
+.public-root .form-control { min-height: 44px; border-width: 1px; border-radius: 4px; }
+.public-root textarea.form-control { min-height: 92px; }
+.public-root .form-section-title { border-color: var(--border); }
+
+.public-root #facilities { background: var(--bg-alt); }
+.public-root .fac-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.public-root .fac-card { border-radius: 6px; box-shadow: none; }
+.public-root .fac-img { height: 120px; justify-content: flex-start; padding: 20px; border-bottom: 1px solid var(--border); }
+.public-root .fac-detail { border: 1px solid var(--border); border-radius: 4px; background: var(--surface); }
+.public-root .calendar-wrap { border: 1px solid var(--border); border-radius: 6px; box-shadow: none; }
+.public-root .cal-day,
+.public-root .time-slot { border-radius: 4px; }
+
+.public-root #about { background: var(--surface); }
+.public-root .about-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; }
+.public-root .about-visual { border-radius: 6px; }
+.public-root .about-header { margin: 0 0 16px; text-align: left; }
+.public-root .about-header .section-sub { max-width: 58ch; margin: 0; }
+.public-root .about-confirm { font-size: 14px; }
+
+.public-root #contact { background: var(--bg-alt); }
+.public-root .contact-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+.public-root .contact-header { margin: 0 0 20px; text-align: left; }
+.public-root .contact-header p { max-width: 55ch; margin: 0; }
+.public-root .contact-items { gap: 0; border-top: 1px solid var(--border); }
+.public-root .contact-item { padding: 12px 0; border-bottom: 1px solid var(--border); }
+.public-root .contact-item-text h5 { font-size: 13px; }
+.public-root .contact-item-text p { margin: 2px 0 0; overflow-wrap: anywhere; }
+.public-root .contact-feature-links { gap: 0; border-top: 1px solid var(--border); }
+.public-root .contact-feature-links a { padding: 12px 0; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; }
+.public-root .office-hours { border-radius: 6px; }
+
+.public-root footer { padding: 40px 0 20px; }
+.public-root .footer-grid { gap: 28px; }
+.public-root .footer-col h5 { text-transform: none; letter-spacing: 0; }
+.public-root .footer-brand p { max-width: 38ch; }
+.public-root .footer-bottom { font-size: 12px; }
+
+.public-root .feature-section { padding: 56px 0; }
+.public-root .feature-container { width: min(980px, calc(100% - 40px)); }
+.public-root .feature-heading { margin: 0 0 24px; text-align: left; }
+.public-root .feature-heading h2 { font-family: var(--font-body); font-size: clamp(26px, 3.5vw, 34px); font-weight: 700; }
+.public-root .feature-heading p { max-width: 60ch; font-size: 15px; }
+.public-root .feature-subheading { font-family: var(--font-body); font-size: 17px; }
+.public-root .feature-form-panel { border-radius: 6px; box-shadow: none; }
+.public-root .feature-control { min-height: 44px; border-radius: 4px; background: var(--surface); }
+.public-root textarea.feature-control { min-height: 96px; }
+.public-root .feature-choice { min-height: 44px; border-radius: 4px; background: var(--surface); }
+.public-root .feature-choice.urgency-low,
+.public-root .feature-choice.urgency-medium,
+.public-root .feature-choice.urgency-high,
+.public-root .feature-choice.urgency-emergency { border-left: 1px solid var(--border); color: var(--text); }
+.public-root .feature-alert.warning { border: 1px solid var(--border); border-left: 3px solid var(--mid-blue); border-radius: 4px; background: var(--bg-alt); color: var(--text); }
+.public-root .feature-alert.warning a { color: var(--mid-blue); }
+.public-root .feature-photo-field { padding: 16px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg-alt); }
+.public-root .feature-photo-field .feature-subheading { margin-top: 0; }
+.public-root .feature-photo-dropzone { border-radius: 4px; background: var(--surface); }
+.public-root .feature-photo-preview { border-radius: 4px; }
+.public-root .feature-photo-preview img { border-radius: 4px; }
+.public-root .feature-photo-preview button { border-radius: 4px; background: var(--navy); }
+.public-root .feature-success-mark { width: 36px; height: 36px; border-radius: 4px; background: var(--light-blue); color: var(--navy); font-size: 22px; }
+.public-root .feature-reference { border-radius: 4px; }
+.public-root .emergency-call { border-radius: 4px; }
+
+:root[data-theme="dark"] .public-root #home { background: #172333; }
+:root[data-theme="dark"] .public-root #navbar .nav-actions .emergency-nav-button,
+:root[data-theme="dark"] .public-root .mobile-actions .emergency-nav-button { color: var(--text) !important; border-color: #d3b77b !important; }
+:root[data-theme="dark"] .public-root .nav-logo-icon { background: transparent; }
+:root[data-theme="dark"] .public-root .steps-list h3,
+:root[data-theme="dark"] .public-root .services-table tbody th,
+:root[data-theme="dark"] .public-root .services-other h3 { color: var(--text); }
+:root[data-theme="dark"] .public-root .services-table tr:hover { background: var(--bg); }
+:root[data-theme="dark"] .public-root .fac-img-court,
+:root[data-theme="dark"] .public-root .fac-img-court,
+:root[data-theme="dark"] .public-root .fac-img-hall { background: var(--surface); color: var(--text); }
+:root[data-theme="dark"] .public-root .feature-photo-field { background: var(--surface); }
+:root[data-theme="dark"] .public-root .feature-alert.warning { background: var(--surface); border-color: var(--border); color: var(--text); }
+:root[data-theme="dark"] .public-root .feature-alert.warning a { color: #93c5fd; }
+
+@media (max-width: 1480px) {
+  .public-root .nav-links { display: none; }
+  .public-root .nav-actions > .language-toggle,
+  .public-root .nav-actions > .btn { display: none; }
+  .public-root .nav-actions { margin-left: auto; margin-right: 8px; }
+  .public-root .nav-toggle { display: flex; }
+  .public-root .mobile-menu.open { display: flex; }
+  .public-root .mobile-auth-actions { flex-direction: column; align-items: stretch; }
+}
+@media (max-width: 900px) {
+  .public-root .request-layout,
+  .public-root .about-layout,
+  .public-root .contact-layout { grid-template-columns: minmax(0, 1fr); }
+  .public-root .about-visual { order: 2; }
+}
+@media (max-width: 700px) {
+  .public-root .fac-grid { grid-template-columns: minmax(0, 1fr); }
+  .public-root .services-other { align-items: flex-start; flex-direction: column; gap: 10px; }
+}
+@media (max-width: 560px) {
+  .public-root #services,
+  .public-root #how-it-works,
+  .public-root #request,
+  .public-root #facilities,
+  .public-root #about,
+  .public-root #contact { padding: 48px 0; }
+  .public-root .nav-logo-text span { font-size: 9px; }
+  .public-root .hero-inner { padding: 72px 0 56px; }
+  .public-root .hero-actions { flex-direction: column; align-items: stretch; }
+  .public-root .feature-container { width: calc(100% - 28px); }
+  .public-root .feature-photo-dropzone { padding: 18px 12px; }
+}

@@ -1,0 +1,36 @@
+{
+  "baseFields": [
+    { "key": "firstName", "label": "First Name", "type": "text", "required": true, "autoFill": "firstName", "maxLength": 80 },
+    { "key": "middleName", "label": "Middle Name", "type": "text", "required": false, "autoFill": "middleName", "maxLength": 80 },
+    { "key": "lastName", "label": "Last Name", "type": "text", "required": true, "autoFill": "lastName", "maxLength": 80 },
+    { "key": "dateOfBirth", "label": "Date of Birth", "type": "date", "required": true, "autoFill": "birthDate" },
+    { "key": "sex", "label": "Sex", "type": "select", "required": true, "options": ["Female", "Male", "Other"], "autoFill": "sex" },
+    { "key": "civilStatus", "label": "Civil Status", "type": "select", "required": true, "options": ["Single", "Married", "Widowed", "Separated"], "autoFill": "civilStatus" },
+    { "key": "citizenship", "label": "Citizenship / Nationality", "type": "text", "required": true, "autoFill": "citizenship", "maxLength": 80 },
+    { "key": "houseStreet", "label": "House No., Street", "type": "text", "required": true, "autoFill": "houseStreet", "maxLength": 200 },
+    { "key": "contactNumber", "label": "Contact Number", "type": "tel", "required": true, "autoFill": "contactNumber", "maxLength": 20 },
+    { "key": "email", "label": "Email Address", "type": "email", "required": true, "autoFill": "email", "maxLength": 254 }
+  ],
+  "documentFields": {
+    "Barangay Clearance": [],
+    "Certificate of Residency": [
+      { "key": "residencyStartDate", "label": "Date started residing", "type": "date", "required": true },
+      { "key": "householdHeadName", "label": "Name of household head", "type": "text", "required": true, "maxLength": 120 },
+      { "key": "householdRelationship", "label": "Relationship to household head", "type": "text", "required": true, "maxLength": 80 }
+    ],
+    "Indigency Certificate": [
+      { "key": "monthlyHouseholdIncome", "label": "Monthly household income range", "type": "select", "required": true, "options": ["Below PHP 5,000", "PHP 5,000–10,000", "PHP 10,001–20,000", "Above PHP 20,000"] },
+      { "key": "householdMembers", "label": "Number of household members", "type": "number", "required": true, "min": 1, "max": 50 },
+      { "key": "assistanceReason", "label": "Reason for assistance", "type": "select", "required": true, "options": ["Medical", "Scholarship", "Burial", "Other"] }
+    ],
+    "Business Clearance": [
+      { "key": "businessName", "label": "Business name", "type": "text", "required": true, "maxLength": 160 },
+      { "key": "businessType", "label": "Business type / nature", "type": "text", "required": true, "maxLength": 160 },
+      { "key": "businessAddress", "label": "Business address", "type": "text", "required": true, "maxLength": 300 },
+      { "key": "businessOwner", "label": "Name of owner", "type": "text", "required": false, "maxLength": 120 },
+      { "key": "businessRegistrationNumber", "label": "Business registration no. (DTI/SEC)", "type": "text", "required": false, "maxLength": 100 }
+    ],
+    "Solo Parent Certificate": [],
+    "Good Moral Certificate": []
+  }
+}

@@ -1,0 +1,8 @@
+/* ===== HOW IT WORKS ===== */
+.public-root #how-it-works { padding: 88px 0; background: var(--bg); }
+.public-root .how-head { text-align: center; margin-bottom: 56px; }
+.public-root .steps-list { max-width: 780px; margin: 0 auto; border-top: 1px solid var(--border); list-style: none; }
+.public-root .steps-list li { display: grid; grid-template-columns: 44px 1fr; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--border); }
+.public-root .steps-list li > span { color: var(--mid-blue); font-size: 20px; font-weight: 700; }
+.public-root .steps-list h3 { margin-bottom: 4px; color: var(--navy); font-size: 16px; }
+.public-root .steps-list p { color: var(--text-muted); font-size: 14px; }

@@ -1,0 +1,100 @@
+/* ===== NAV ===== */
+.public-root #navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+  background: var(--surface); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--gray-200);
+  transition: box-shadow 0.2s;
+}
+.public-root #navbar.scrolled { box-shadow: var(--shadow); }
+.public-root .nav-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 68px;
+}
+.public-root .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.public-root .nav-logo-icon {
+  width: 40px; height: 40px; flex: 0 0 40px;
+  background: transparent; border-radius: 0; display: block; object-fit: contain;
+}
+.public-root .nav-logo-text { line-height: 1.1; }
+.public-root .nav-logo-text strong { font-size: 15px; color: var(--navy); font-weight: 800; display: block; }
+.public-root .nav-logo-text span { font-size: 11px; color: var(--gray-400); font-weight: 500; }
+.public-root .nav-links { display: flex; align-items: center; gap: 6px; list-style: none; }
+.public-root .nav-links a {
+  padding: 8px 7px; border-radius: 8px; text-decoration: none;
+  font-size: 12px; font-weight: 500; color: var(--gray-600); transition: all 0.2s;
+  white-space: nowrap;
+}
+.public-root .nav-links a:hover,.public-root  .nav-links a.active { color: var(--mid-blue); background: var(--light-blue); }
+.public-root .nav-actions { display: flex; align-items: center; gap: 8px; }
+.public-root .nav-actions .btn { min-height: 38px; padding: 8px 12px; font-size: 12px; white-space: nowrap; }
+.public-root .language-toggle {
+  display: inline-flex; align-items: center; gap: 2px; padding: 3px;
+  background: var(--gray-100); border: 1px solid var(--gray-200); border-radius: 999px;
+}
+.public-root .language-toggle button {
+  min-width: 36px; min-height: 32px; border: 0; border-radius: 999px;
+  background: transparent; color: var(--gray-600); font: inherit;
+  font-size: 12px; font-weight: 700; cursor: pointer;
+}
+.public-root .language-toggle button[aria-pressed="true"] {
+  color: #fff; background: var(--mid-blue);
+}
+.public-root .language-toggle button:focus-visible {
+  outline: 3px solid var(--sky); outline-offset: 2px;
+}
+.public-root .theme-toggle {
+  width: 40px; height: 40px; flex: 0 0 40px; display: inline-flex;
+  align-items: center; justify-content: center; padding: 0;
+  color: var(--mid-blue); background: transparent; border: 2px solid var(--mid-blue);
+  border-radius: 50%; cursor: pointer; transition: background-color .2s, color .2s, border-color .2s;
+}
+.public-root .theme-toggle:hover { background: var(--light-blue); }
+.public-root .theme-toggle:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+.public-root .theme-icon { width: 18px; height: 18px; }
+.public-root .theme-icon-sun { display: none; }
+:root[data-theme="dark"] .public-root .theme-toggle { color: var(--text); border-color: var(--border); }
+:root[data-theme="dark"] .public-root .theme-toggle:hover { background: #334155; }
+:root[data-theme="dark"] .public-root .theme-icon-moon { display: none; }
+:root[data-theme="dark"] .public-root .theme-icon-sun { display: block; }
+.public-root .nav-toggle {
+  display: none; width: 44px; height: 44px; align-items: center; justify-content: center;
+  background: none; border: none; cursor: pointer;
+  flex-direction: column; gap: 5px; padding: 4px;
+}
+.public-root .nav-toggle span { width: 24px; height: 2px; background: var(--navy); border-radius: 2px; transition: all 0.3s; display: block; }
+.public-root .mobile-menu {
+  display: none; background: var(--surface); border-top: 1px solid var(--gray-200);
+  padding: 12px 16px 20px; flex-direction: column; gap: 4px;
+}
+.public-root .mobile-menu a {
+  padding: 12px 14px; border-radius: 8px; text-decoration: none;
+  font-size: 14px; font-weight: 500; color: var(--gray-600); display: block;
+}
+.public-root .mobile-menu a:hover { background: var(--gray-100); color: var(--navy); }
+.public-root .mobile-menu .mobile-actions { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.public-root .mobile-auth-actions { display: flex; align-items: center; gap: 8px; }
+.public-root .mobile-auth-actions .btn { flex: 1; }
+.public-root .mobile-menu .language-toggle { align-self: flex-start; }
+
+@media (max-width: 1360px) {
+  .public-root .nav-links { display: none; }
+  .public-root .nav-actions > .language-toggle,
+  .public-root .nav-actions > .btn { display: none; }
+  .public-root .nav-actions { margin-left: auto; margin-right: 8px; }
+  .public-root .nav-toggle { display: flex; }
+  .public-root .mobile-menu.open { display: flex; }
+  .public-root .mobile-auth-actions { flex-direction: column; align-items: stretch; }
+  .public-root .mobile-menu .mobile-auth-actions .btn { width: 100%; min-height: 44px; }
+  .public-root .mobile-menu > a { min-height: 44px; }
+}
+
+@media (max-width: 560px) {
+  .public-root .nav-inner { height: 64px; }
+  .public-root .nav-logo { gap: 8px; }
+  .public-root .nav-logo-icon { width: 34px; height: 34px; flex-basis: 34px; }
+  .public-root .nav-logo-text strong { font-size: 13px; }
+  .public-root .nav-logo-text span { font-size: 10px; }
+  .public-root .nav-actions { margin-right: 4px; }
+  .public-root .theme-toggle { width: 38px; height: 38px; flex-basis: 38px; }
+  .public-root .mobile-auth-actions { flex-direction: column; align-items: stretch; }
+}

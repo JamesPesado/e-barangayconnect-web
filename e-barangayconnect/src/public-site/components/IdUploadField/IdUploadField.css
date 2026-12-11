@@ -1,0 +1,6 @@
+.public-root .id-upload-field { margin: 14px 0; }
+.public-root .id-upload-label { display: block; margin-bottom: 5px; font-size: 13px; font-weight: 700; }
+.public-root .id-upload-help, .public-root .id-upload-privacy { margin: 4px 0 8px; color: var(--text-muted); font-size: 12px; }
+.public-root .id-upload-preview { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+.public-root .id-upload-preview img { width: 120px; height: 84px; border-radius: 8px; object-fit: cover; }
+.public-root .id-upload-error { margin: 6px 0 0; color: #b42318; font-size: 12px; }

@@ -1,0 +1,25 @@
+:root {
+  --bg: #ffffff;
+  --bg-alt: #f8fafc;
+  --surface: #ffffff;
+  --text: #1e293b;
+  --text-muted: #475569;
+  --border: #e2e8f0;
+  --shadow: 0 4px 16px rgba(10, 35, 72, 0.10);
+}
+
+:root[data-theme="dark"] {
+  --bg: #0f172a;
+  --bg-alt: #111c30;
+  --surface: #1e293b;
+  --text: #e2e8f0;
+  --text-muted: #94a3b8;
+  --border: #334155;
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+}
+
+body {
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

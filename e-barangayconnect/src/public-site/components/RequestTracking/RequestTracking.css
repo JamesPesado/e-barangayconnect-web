@@ -1,0 +1,78 @@
+.public-root .tracking-section {
+  padding: 82px 0;
+  background: var(--bg);
+}
+.public-root .tracking-container { width: min(1054px, calc(100% - 40px)); margin: 0 auto; }
+.public-root .tracking-intro { max-width: 560px; margin: 0 auto 42px; text-align: center; }
+.public-root .tracking-eyebrow { color: #3974ac; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.public-root .tracking-intro h2 { margin: 8px 0 12px; color: var(--navy); font-family: var(--font-head), Georgia, serif; font-size: 36px; }
+.public-root .tracking-intro p { margin: 0; color: var(--gray-600); font-size: 15px; line-height: 1.65; }
+.public-root .tracking-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 38px; }
+.public-root .tracking-card { min-width: 0; padding: 30px; border: 1px solid #e4eaf0; border-radius: 12px; background: var(--surface); box-shadow: 0 10px 28px rgba(10,35,72,.09); }
+.public-root .tracking-section-title { margin: 0 0 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border); color: #8797aa; font-family: var(--font-body), Arial, sans-serif; font-size: 12px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+.public-root .tracking-search > label { display: block; margin: 13px 0 7px; color: var(--text); font-size: 12px; font-weight: 600; }
+.public-root .tracking-search input { width: 100%; min-height: 43px; padding: 10px 12px; border: 1px solid #e0e7ef; border-radius: 8px; color: var(--text); background: var(--bg-alt); font: inherit; }
+.public-root .tracking-primary-button { width: 100%; min-height: 43px; margin-top: 21px; border: 0; border-radius: 8px; color: #fff; background: #2865bd; font-size: 13px; font-weight: 700; cursor: pointer; }
+.public-root .tracking-primary-button:hover:not(:disabled) { background: #1d55a7; }
+.public-root .tracking-primary-button:disabled { opacity: .7; cursor: wait; }
+.public-root .tracking-error { margin: 9px 0 0; color: #b42318; font-size: 12px; }
+.public-root .tracking-result { min-height: 225px; }
+.public-root .tracking-result { position: sticky; top: 24px; }
+.public-root .feature-tracking-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 38px; }
+.public-root .feature-track-form, .public-root .feature-tracking-result { border: 1px solid #e4eaf0; border-radius: 12px; background: var(--surface); box-shadow: 0 10px 28px rgba(10,35,72,.09); }
+.public-root .feature-track-form { padding: 30px; }
+.public-root .feature-tracking-result { position: sticky; top: 24px; min-height: 225px; padding: 30px; }
+.public-root .resident-request-list { margin-top: 38px; }
+.public-root .resident-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.public-root .resident-list-item { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; width: 100%; min-height: 76px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface); text-align: left; cursor: pointer; }
+.public-root .resident-list-item.active { border-color: #2865bd; box-shadow: 0 0 0 2px #dceaff; }
+.public-root .resident-list-item small { grid-column: 1; color: var(--text-muted); }
+.public-root .resident-list-item strong { grid-column: 1; }
+.public-root .resident-list-item .tracking-badge { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
+.public-root .tracking-empty { display: flex; min-height: 160px; flex-direction: column; align-items: center; justify-content: center; color: var(--text-muted); text-align: center; }
+.public-root .tracking-empty > span { margin-bottom: 9px; color: #9aabba; font-size: 28px; }
+.public-root .tracking-empty strong { color: var(--text); font-size: 14px; }
+.public-root .tracking-empty p { margin: 5px 0 0; font-size: 12px; }
+.public-root .tracking-skeleton { display: flex; flex-direction: column; gap: 15px; padding: 10px 0; }
+.public-root .tracking-skeleton span { height: 15px; border-radius: 8px; background: linear-gradient(90deg, #edf1f5 25%, #f7f9fa 50%, #edf1f5 75%); background-size: 200% 100%; animation: tracking-shimmer 1.2s infinite; }
+.public-root .tracking-skeleton span:nth-child(1) { width: 68%; height: 23px; }
+.public-root .tracking-skeleton span:nth-child(2) { width: 88%; }
+.public-root .tracking-skeleton span:nth-child(3) { width: 75%; }
+.public-root .tracking-skeleton span:nth-child(4) { width: 55%; }
+@keyframes tracking-shimmer { to { background-position: -200% 0; } }
+.public-root .tracking-request-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 26px; }
+.public-root .tracking-request-heading small { color: #8192a5; font-size: 11px; letter-spacing: .04em; }
+.public-root .tracking-request-heading h3 { margin: 6px 0 5px; color: var(--text); font-size: 17px; }
+.public-root .tracking-request-heading p { margin: 0; color: var(--text-muted); font-size: 12px; }
+.public-root .tracking-badge { flex: 0 0 auto; padding: 5px 11px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+.public-root .request-pending { color: #8b5a00; background: #fff2c8; }
+.public-root .request-received, .public-root .request-review { color: #1b5a9e; background: #e8f2ff; }
+.public-root .request-processing { color: #1b5a9e; background: #e8f2ff; }
+.public-root .request-approved { color: #087568; background: #e8f7f0; }
+.public-root .request-ready, .public-root .request-released { color: #6941a5; background: #f3effa; }
+.public-root .request-ready-for-release { color: #6941a5; background: #f3effa; }
+.public-root .request-rejected { color: #a92822; background: #fff0ef; }
+.public-root .tracking-stepper { margin: 0 0 20px; padding: 0; list-style: none; }
+.public-root .tracking-stepper li { position: relative; display: flex; min-height: 61px; gap: 15px; color: var(--text); }
+.public-root .tracking-stepper li:not(:last-child)::after { position: absolute; top: 31px; left: 14px; width: 2px; height: 31px; background: #e0e7ef; content: ''; }
+.public-root .tracking-stepper li.complete:not(:last-child)::after { background: #10b981; }
+.public-root .tracking-step-dot { z-index: 1; display: grid; width: 30px; height: 30px; flex: 0 0 30px; place-items: center; border-radius: 50%; color: #94a3b8; background: #e5ebf2; font-size: 13px; }
+.public-root .tracking-stepper li.complete .tracking-step-dot { color: #fff; background: #10b981; }
+.public-root .tracking-stepper li.active .tracking-step-dot { color: #fff; background: #2865bd; box-shadow: 0 0 0 4px #dceaff; }
+.public-root .tracking-stepper li div { display: flex; flex-direction: column; padding-top: 2px; }
+.public-root .tracking-stepper li strong { font-size: 13px; }
+.public-root .tracking-stepper li small { margin-top: 3px; color: #91a0b1; font-size: 11px; }
+.public-root .tracking-history-title { margin-top: 23px; }
+.public-root .tracking-activity { display: flex; flex-direction: column; gap: 9px; margin: 0; padding: 0; list-style: none; }
+.public-root .tracking-activity li { display: flex; gap: 10px; color: var(--text); font-size: 11px; line-height: 1.45; }
+.public-root .tracking-activity time { min-width: 104px; color: #8392a3; }
+@media (max-width: 760px) {
+  .public-root .tracking-layout { grid-template-columns: 1fr; gap: 18px; }
+  .public-root .feature-tracking-panel { grid-template-columns: 1fr; gap: 18px; }
+  .public-root .tracking-result, .public-root .feature-tracking-result { position: static; }
+  .public-root .resident-list { grid-template-columns: 1fr; }
+  .public-root .tracking-container { width: min(100% - 28px, 560px); }
+  .public-root .tracking-card { padding: 23px 20px; }
+  .public-root .tracking-intro { margin-bottom: 27px; }
+  .public-root .tracking-intro h2 { font-size: 30px; }
+}

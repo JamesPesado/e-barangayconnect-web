@@ -1,0 +1,36 @@
+/* ===== REQUEST FORM ===== */
+.public-root #request { padding: 88px 0; background: var(--gray-50); }
+.public-root .request-layout { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; align-items: start; }
+.public-root .request-info { }
+.public-root .request-info h2 { font-family: var(--font-head); font-size: 30px; color: var(--navy); margin-bottom: 14px; }
+.public-root .request-info p { color: var(--gray-600); font-size: 15px; margin-bottom: 28px; }
+.public-root .req-note {
+  background: var(--light-blue); border-left: 4px solid var(--sky);
+  border-radius: 0 10px 10px 0; padding: 16px; font-size: 13px; color: var(--blue);
+  margin-bottom: 24px;
+}
+.public-root .req-checklist { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.public-root .req-checklist li {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 13px; color: var(--gray-600);
+}
+.public-root .req-checklist li::before { content: '✓'; color: var(--green); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+.public-root .request-form-card { padding: 36px; }
+.public-root .form-section-title { font-size: 13px; font-weight: 700; color: var(--gray-400); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 1px solid var(--gray-200); }
+.public-root .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.public-root .request-fields-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+.public-root .request-fields-grid .form-group { min-width: 0; }
+.public-root .request-age-display { margin: -4px 0 20px; color: var(--gray-600); font-size: 13px; }
+.public-root .request-privacy-notice { margin: 16px 0; color: var(--gray-600); font-size: 12px; line-height: 1.5; }
+.public-root .form-submit { margin-top: 10px; }
+.public-root .req-success {
+  text-align: center; padding: 40px 20px;
+}
+.public-root .req-success-icon { font-size: 56px; margin-bottom: 16px; }
+.public-root .req-success h3 { font-family: var(--font-head); font-size: 24px; color: var(--navy); margin-bottom: 8px; }
+.public-root .req-success p { color: var(--gray-600); margin-bottom: 10px; }
+.public-root .req-num { font-size: 28px; font-weight: 800; color: var(--mid-blue); font-family: var(--font-head); margin-bottom: 24px; }
+@media (max-width: 700px) {
+  .public-root .request-fields-grid { grid-template-columns: minmax(0, 1fr); }
+  .public-root .request-form-card { padding: 22px; }
+}

@@ -1,0 +1,70 @@
+/* ===== FACILITIES ===== */
+.public-root #facilities { padding: 88px 0; background: var(--gray-50); }
+.public-root .fac-head { text-align: center; margin-bottom: 52px; }
+.public-root .fac-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-bottom: 48px; }
+.public-root .fac-card { overflow: hidden; border-radius: var(--radius-lg); }
+.public-root .fac-img {
+  height: 200px; display: flex; align-items: center; justify-content: center;
+  font-size: 16px; font-weight: 700; position: relative; overflow: hidden;
+}
+.public-root .fac-img-court,
+.public-root .fac-img-hall { background: var(--bg-alt); color: var(--navy); }
+.public-root .fac-card .fac-img { height: 220px; padding: 0; }
+.public-root .fac-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.public-root .fac-img-pattern {
+  position: absolute; inset: 0; opacity: 0.08;
+  background-image: repeating-linear-gradient(0deg, #fff 0, #fff 1px, transparent 0, transparent 50%),
+    repeating-linear-gradient(90deg, #fff 0, #fff 1px, transparent 0, transparent 50%);
+  background-size: 24px 24px;
+}
+.public-root .fac-body { padding: 24px; }
+.public-root .fac-body h3 { font-size: 18px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+.public-root .fac-body p { font-size: 13px; color: var(--gray-600); margin-bottom: 16px; }
+.public-root .fac-details { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.public-root .fac-detail { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--gray-600); background: var(--gray-100); padding: 5px 10px; border-radius: 6px; }
+
+/* CALENDAR */
+.public-root .booking-section { }
+.public-root .booking-section h3 { font-family: var(--font-head); font-size: 24px; color: var(--navy); margin-bottom: 6px; }
+.public-root .booking-section p { font-size: 14px; color: var(--gray-600); margin-bottom: 28px; }
+.public-root .booking-layout { display: grid; grid-template-columns: auto 1fr; gap: 32px; align-items: start; }
+.public-root .calendar-wrap { background: var(--surface); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow); min-width: 300px; }
+.public-root .cal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.public-root .cal-header h4 { font-size: 15px; font-weight: 700; color: var(--navy); }
+.public-root .cal-nav { background: none; border: none; cursor: pointer; padding: 6px; border-radius: 6px; color: var(--mid-blue); font-size: 16px; }
+.public-root .cal-nav:hover { background: var(--light-blue); }
+.public-root .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.public-root .cal-day-name { text-align: center; font-size: 11px; font-weight: 700; color: var(--gray-400); padding: 6px 0; text-transform: uppercase; }
+.public-root .cal-day {
+  aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+  min-width: 0; min-height: 36px; border: 0; padding: 0;
+  border-radius: 8px; font-family: var(--font-body); font-size: 13px; font-weight: 500; cursor: pointer;
+  transition: all 0.15s; color: var(--gray-800);
+}
+.public-root button.cal-day { background: transparent; }
+.public-root button.cal-day:disabled { cursor: not-allowed; }
+.public-root .cal-day:hover:not(.booked):not(.empty) { background: var(--light-blue); color: var(--mid-blue); }
+.public-root .cal-day.today { background: var(--light-blue); color: var(--mid-blue); font-weight: 700; }
+.public-root .cal-day.selected { background: var(--mid-blue); color: #fff; }
+.public-root .cal-day.booked { background: #fee2e2; color: #dc2626; cursor: not-allowed; font-size: 11px; }
+.public-root .cal-day.empty { cursor: default; }
+.public-root .cal-day.past { color: var(--gray-200); cursor: not-allowed; }
+.public-root .cal-legend { display: flex; gap: 14px; margin-top: 14px; flex-wrap: wrap; }
+.public-root .cal-legend-item { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--gray-600); }
+.public-root .cal-legend-dot { width: 12px; height: 12px; border-radius: 4px; }
+.public-root .booking-form-panel { }
+.public-root .booking-form-panel h4 { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 18px; }
+.public-root .time-slots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 18px; }
+.public-root .time-slot {
+  padding: 10px; border: 1.5px solid var(--gray-200); border-radius: 8px;
+  text-align: center; cursor: pointer; font-size: 13px; font-weight: 500;
+  transition: all 0.15s; background: var(--surface); color: var(--gray-600); font-family: var(--font-body);
+}
+.public-root button.time-slot { min-height: 44px; }
+.public-root .time-slot:hover:not(.slot-taken) { border-color: var(--sky); color: var(--mid-blue); }
+.public-root .time-slot.selected { border-color: var(--mid-blue); background: var(--light-blue); color: var(--mid-blue); }
+.public-root .time-slot.slot-taken { background: var(--gray-100); color: var(--gray-400); cursor: not-allowed; border-color: var(--gray-200); text-decoration: line-through; }
+
+@media (max-width: 640px) {
+  .public-root .fac-card .fac-img { height: 180px; }
+}

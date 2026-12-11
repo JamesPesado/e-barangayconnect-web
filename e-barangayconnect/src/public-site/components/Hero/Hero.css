@@ -1,0 +1,39 @@
+/* ===== HERO ===== */
+.public-root #home {
+  padding-top: 68px;
+  background: #0a2558;
+  position: relative; overflow: hidden;
+}
+.public-root .hero-bg {
+  position: absolute; inset: 0; pointer-events: none;
+  background-size: cover; background-position: center; background-repeat: no-repeat;
+}
+.public-root .hero-dots {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(circle, rgba(255,255,255,0.07) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+.public-root .hero-inner {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr);
+  align-items: center; padding: 80px 0 56px;
+}
+.public-root .hero-content { color: #fff; }
+.public-root .hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.20);
+  padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.9);
+  margin-bottom: 22px;
+}
+.public-root .hero-h1 {
+  font-family: var(--font-head); font-size: clamp(32px, 5vw, 54px);
+  font-weight: 700; line-height: 1.1; margin-bottom: 20px;
+  color: #fff;
+}
+.public-root .hero-h1 em { color: var(--accent); font-style: normal; }
+.public-root .hero-desc { font-size: 16px; color: rgba(255,255,255,0.80); margin-bottom: 32px; max-width: 480px; }
+.public-root .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 40px; }
+.public-root .hero-stats { display: flex; gap: 32px; }
+.public-root .stat-item { }
+.public-root .stat-num { font-size: 26px; font-weight: 800; color: #fff; font-family: var(--font-head); }
+.public-root .stat-label { font-size: 11px; color: rgba(255,255,255,0.6); font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; }

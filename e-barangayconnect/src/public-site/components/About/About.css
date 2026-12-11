@@ -1,0 +1,7 @@
+/* ===== ABOUT ===== */
+.public-root #about { padding: 88px 0; background: var(--bg); }
+.public-root .about-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.public-root .about-visual { overflow: hidden; border-radius: 6px; border: 1px solid var(--border); }
+.public-root .about-visual img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.public-root .about-content .section-sub { margin-bottom: 28px; }
+.public-root .about-confirm { padding-top: 16px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 14px; }

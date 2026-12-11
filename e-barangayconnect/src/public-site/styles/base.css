@@ -1,0 +1,89 @@
+.public-root {
+  --white: var(--surface);
+  --gray-50: var(--bg-alt);
+  --gray-200: var(--border);
+  --gray-400: var(--text-muted);
+  --gray-600: var(--text-muted);
+  --gray-800: var(--text);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow: 0 4px 16px rgba(10,35,72,0.10);
+  --shadow-lg: 0 8px 32px rgba(10,35,72,0.14);
+  --radius: 12px;
+  --radius-lg: 20px;
+  --font-head: 'Fraunces', serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+  font-size: 15px;
+}
+.public-root, .public-root *, .public-root *::before, .public-root *::after { box-sizing: border-box; }
+.public-root * { margin: 0; padding: 0; }
+.public-root * { transition-duration: .2s; }
+.public-root { scroll-behavior: smooth; }
+
+/* ===== UTILITY ===== */
+.public-root .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+.public-root .btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 24px; border-radius: 8px; font-family: var(--font-body);
+  font-weight: 600; font-size: 14px; cursor: pointer;
+  border: none; text-decoration: none; transition: all 0.2s;
+}
+.public-root .btn-primary { background: var(--mid-blue); color: #fff; }
+.public-root .btn-primary:hover { background: var(--blue); transform: translateY(-1px); box-shadow: var(--shadow); }
+.public-root .btn-secondary { background: transparent; color: var(--mid-blue); border: 2px solid var(--mid-blue); }
+.public-root .btn-secondary:hover { background: var(--light-blue); }
+.public-root .btn-white { background: #fff; color: var(--navy); }
+.public-root .btn-white:hover { background: var(--gray-100); }
+.public-root .btn-accent { background: var(--accent); color: var(--navy); }
+.public-root .btn-accent:hover { background: #d97706; color: #fff; }
+.public-root .badge {
+  display: inline-block; padding: 4px 12px; border-radius: 100px;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.04em;
+}
+.public-root .badge-blue { background: var(--light-blue); color: var(--mid-blue); }
+.public-root .badge-green { background: #d1fae5; color: #065f46; }
+.public-root .badge-yellow { background: #fef3c7; color: #92400e; }
+.public-root .badge-red { background: #fee2e2; color: #991b1b; }
+.public-root .section-label {
+  font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--sky); margin-bottom: 10px;
+}
+.public-root .section-title {
+  font-family: var(--font-head); font-size: clamp(26px, 4vw, 38px);
+  font-weight: 700; color: var(--navy); line-height: 1.2; margin-bottom: 16px;
+}
+.public-root .section-sub { font-size: 16px; color: var(--gray-600); max-width: 560px; }
+.public-root .card {
+  background: var(--white); border-radius: var(--radius);
+  box-shadow: var(--shadow); border: 1px solid var(--gray-200);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.public-root .card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+.public-root .form-group { margin-bottom: 18px; }
+.public-root .form-label { display: block; font-weight: 600; font-size: 13px; color: var(--gray-600); margin-bottom: 6px; }
+.public-root .form-control {
+  width: 100%; padding: 11px 14px; border: 1.5px solid var(--gray-200);
+  border-radius: 8px; font-family: var(--font-body); font-size: 14px;
+  transition: border-color 0.2s; outline: none; background: var(--gray-50);
+}
+.public-root .form-control:focus { border-color: var(--sky); background: var(--surface); box-shadow: 0 0 0 3px rgba(59,130,246,0.12); }
+.public-root .form-control.error { border-color: var(--red); }
+.public-root .error-msg { color: var(--red); font-size: 12px; margin-top: 4px; display: none; }
+.public-root select.form-control { cursor: pointer; }
+.public-root textarea.form-control { resize: vertical; min-height: 90px; }
+.public-root .hidden { display: none !important; }
+.public-root .toast {
+  position: fixed; bottom: 28px; right: 28px; z-index: 9999;
+  background: var(--navy); color: #fff; padding: 14px 22px;
+  border-radius: 10px; font-size: 14px; font-weight: 500;
+  box-shadow: var(--shadow-lg); transform: translateY(100px);
+  opacity: 0; transition: all 0.3s; max-width: 320px;
+}
+.public-root .toast.show { transform: translateY(0); opacity: 1; }
+.public-root .toast.success { background: var(--green); }
+.public-root .toast.error { background: var(--red); }
+
+.public-root .site-markup { display: contents; }

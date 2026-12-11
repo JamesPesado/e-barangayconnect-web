@@ -1,0 +1,23 @@
+/* ===== FOOTER ===== */
+.public-root footer {
+  background: var(--navy); color: rgba(255,255,255,0.75);
+  padding: 52px 0 24px;
+}
+.public-root .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+.public-root .footer-brand .nav-logo { margin-bottom: 14px; }
+.public-root .footer-brand .nav-logo-icon {
+  width: 32px; height: 32px; flex-basis: 32px;
+  padding: 3px; background: #fff; border-radius: 7px; object-fit: contain;
+}
+.public-root .footer-brand .nav-logo-text strong { color: #fff; }
+.public-root .footer-brand p { font-size: 13px; line-height: 1.7; }
+.public-root .footer-col h5 { font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.06em; }
+.public-root .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.public-root .footer-col ul a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 13px; transition: color 0.2s; }
+.public-root .footer-col ul a:hover { color: #fff; }
+.public-root .footer-bottom { border-top: 1px solid rgba(255,255,255,0.10); padding-top: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 12px; }
+.public-root .footer-badges { display: flex; gap: 10px; }
+.public-root .footer-badge {
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
+  padding: 5px 12px; border-radius: 6px; font-size: 11px; color: rgba(255,255,255,0.6);
+}

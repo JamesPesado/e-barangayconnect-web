@@ -1,0 +1,30 @@
+/* ===== MODALS ===== */
+.public-root .modal-overlay {
+  display: none; position: fixed; inset: 0; z-index: 1000;
+  background: rgba(10,35,72,0.6); backdrop-filter: blur(4px);
+  align-items: center; justify-content: center; padding: 20px;
+}
+.public-root .modal-overlay.active { display: flex; }
+.public-root .modal {
+  background: var(--surface); border-radius: var(--radius-lg); width: 100%; max-width: 440px;
+  max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow-lg);
+  animation: modalIn 0.25s ease;
+}
+@keyframes modalIn { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.public-root .modal-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 24px 28px 0;
+}
+.public-root .modal-header h3 { font-family: var(--font-head); font-size: 22px; color: var(--navy); }
+.public-root .modal-close { background: none; border: none; font-size: 20px; cursor: pointer; color: var(--gray-400); padding: 4px; border-radius: 6px; }
+.public-root .modal-close:hover { background: var(--gray-100); color: var(--gray-800); }
+.public-root .modal-body { padding: 20px 28px 28px; }
+.public-root .modal-tabs { display: flex; border-bottom: 2px solid var(--gray-200); margin-bottom: 24px; }
+.public-root .modal-tab {
+  flex: 1; padding: 10px; text-align: center; font-size: 14px; font-weight: 600;
+  color: var(--gray-400); cursor: pointer; border-bottom: 2px solid transparent;
+  margin-bottom: -2px; transition: all 0.2s;
+}
+.public-root .modal-tab.active { color: var(--mid-blue); border-bottom-color: var(--mid-blue); }
+.public-root .auth-form { display: none; }
+.public-root .auth-form.active { display: block; }

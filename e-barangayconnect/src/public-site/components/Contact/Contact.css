@@ -1,0 +1,21 @@
+/* ===== CONTACT ===== */
+.public-root #contact { padding: 88px 0; background: var(--gray-50); }
+.public-root .contact-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+.public-root .contact-info h2 { font-family: var(--font-head); font-size: 30px; color: var(--navy); margin-bottom: 14px; }
+.public-root .contact-info p { color: var(--gray-600); margin-bottom: 28px; }
+.public-root .contact-items { display: flex; flex-direction: column; gap: 18px; }
+.public-root .contact-item { display: flex; gap: 14px; align-items: flex-start; }
+.public-root .contact-icon { display: none; }
+.public-root .contact-item-text h5 { font-size: 13px; font-weight: 700; color: var(--navy); }
+.public-root .contact-item-text p { font-size: 13px; color: var(--gray-600); }
+.public-root .office-hours {
+  background: var(--bg-alt); border: 1px solid var(--border); border-radius: 6px; padding: 16px 18px;
+  align-self: start; font-size: 13px; color: var(--text);
+}
+.public-root .office-hours-title { display: block; font-weight: 700; margin-bottom: 8px; }
+.public-root .office-hours-section { min-width: 0; }
+.public-root .office-hours-section + .office-hours-section { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+.public-root .office-hours-heading { display: block; font-weight: 700; margin-bottom: 5px; }
+.public-root .office-hours .office-hours-note { margin: 0 0 5px; color: inherit; }
+.public-root .office-hours ul { display: grid; gap: 5px; padding-left: 18px; }
+.public-root .office-hours li { line-height: 1.5; overflow-wrap: anywhere; }
